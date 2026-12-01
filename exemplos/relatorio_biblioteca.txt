@@ -1,0 +1,14 @@
+===== RELATORIO DA BIBLIOTECA =====
+
+Titulos cadastrados: 3
+
+CODIGO  | TITULO                       | AUTOR                | PRECO     | TOTAL | DISPON.
+------------------------------------------------------------------------------------
+1       | Dom Casmurro                 | Machado de Assis     | 42.00     | 3     | 2      
+2       | Capitaes da Areia            | Jorge Amado          | 38.50     | 2     | 2      
+3       | O Cortico                    | Aluisio Azevedo      | 35.00     | 4     | 2      
+
+TOTAL DE EXEMPLARES: 9
+EXEMPLARES DISPONIVEIS: 6
+EMPRESTIMOS ATIVOS: 3
+VALOR TOTAL DO ACERVO: R$ 343.00

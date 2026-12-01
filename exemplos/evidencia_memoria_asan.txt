@@ -1,0 +1,25 @@
+EVIDENCIA DE ANALISE DE MEMORIA - AddressSanitizer (detect_leaks=1)
+Data: 01/12/2026 | Compilador: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+Compilacao:
+  gcc -Wall -Wextra -fsanitize=address -g -o programa_asan main.c
+  (compilou sem nenhum aviso)
+
+Execucao 1 (arquivo biblioteca.dat inexistente):
+  ASAN_OPTIONS=detect_leaks=1 ./programa_asan < in1.txt
+  Cenarios: entrada invalida (letras, valor negativo), cadastro de 4 livros
+  (com expansao do vetor de 2 para 4), codigo duplicado, listagem, buscas,
+  edicao, emprestimos, limite de 3 por leitor (ignorando maiuscula),
+  devolucao, remocao, remocao bloqueada por emprestimo ativo, salvar e sair.
+  Codigo de saida: 0
+  Saida de erro (stderr): vazia - nenhum erro e nenhum vazamento
+
+Execucao 2 (carregando o biblioteca.dat gerado na execucao 1):
+  ASAN_OPTIONS=detect_leaks=1 ./programa_asan < in2.txt
+  Cenarios: carregar arquivo, consulta com fseek/ftell, relatorio, sair.
+  Codigo de saida: 0
+  Saida de erro (stderr): vazia - nenhum erro e nenhum vazamento
+
+Verificacao do detector: um programa de teste com malloc sem free, compilado
+com as mesmas opcoes, gera 'ERROR: LeakSanitizer: detected memory leaks'.
+Como o programa da biblioteca nao gerou essa mensagem, nao ha vazamentos.
